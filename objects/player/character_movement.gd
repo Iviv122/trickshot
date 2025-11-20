@@ -1,11 +1,21 @@
-extends Node
+extends Area2D
+class_name CharacterMovement
+
+@export var speed: float = 200
 
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	pass
+	var dir: Vector2 = Vector2.ZERO
+
+	if Input.is_action_pressed("w"):
+		dir += Vector2.UP
+	if Input.is_action_pressed("d"):
+		dir += Vector2.RIGHT
+	if Input.is_action_pressed("a"):
+		dir += Vector2.LEFT
+	if Input.is_action_pressed("s"):
+		dir += Vector2.DOWN
+
+	dir = dir.normalized()
+
+	global_position += dir * speed * delta
