@@ -3,16 +3,25 @@ class_name PlayerBullet
 
 @export var ray_length: float
 @export var speed: float
+@export var speed_lose: float
 
 var camera: Camera2D
 var dir: Vector2
-
 var r: RayCast2D
+var tween : Tween 
+
+var bounced : bool = false
 
 func set_dir(n_dir: Vector2, n_speed: float = speed) -> void:
 	dir = n_dir
 	speed = n_speed
 	rotation = dir.angle()
+
+	if tween:
+		tween.kill()
+	tween = create_tween()
+	tween.tween_property(self,'speed',0,speed_lose).set_trans(Tween.TRANS_QUART)
+
 
 func is_collide() -> void:
 	var space_state = get_world_2d().direct_space_state
@@ -22,8 +31,9 @@ func is_collide() -> void:
 
 
 	if result:
-		dir = dir.bounce(result.normal)
 
+		dir = dir.bounce(result.normal)
+		bounced = true
 
 func _process(delta: float):
 	is_collide()

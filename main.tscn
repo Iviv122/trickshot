@@ -22,7 +22,7 @@ a = Vector2(576, 324)
 b = Vector2(576, -324)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1bvp3"]
-size = Vector2(128, 126)
+size = Vector2(128, 128)
 
 [node name="Node2D" type="Node2D"]
 
