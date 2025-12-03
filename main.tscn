@@ -1,7 +1,9 @@
-[gd_scene load_steps=3 format=3 uid="uid://060l3fxt1xcl"]
+[gd_scene load_steps=5 format=3 uid="uid://060l3fxt1xcl"]
 
 [ext_resource type="Script" uid="uid://bx8m50w1v0ejp" path="res://objects/player/character_movement.gd" id="1_ig7tw"]
 [ext_resource type="Texture2D" uid="uid://caewxovwvqcnd" path="res://icon.svg" id="2_0xm2m"]
+[ext_resource type="Script" uid="uid://cn1e05c7jqhth" path="res://objects/player/shooter.gd" id="3_h2yge"]
+[ext_resource type="PackedScene" uid="uid://djt1q6j3r4mhv" path="res://assets/projectile/player_bullet.tscn" id="4_1bvp3"]
 
 [node name="Node2D" type="Node2D"]
 
@@ -14,3 +16,8 @@ metadata/_custom_type_script = "uid://bx8m50w1v0ejp"
 [node name="Sprite2D" type="Sprite2D" parent="CharacterMovement"]
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("2_0xm2m")
+
+[node name="PlayerShooter" type="Node2D" parent="CharacterMovement"]
+script = ExtResource("3_h2yge")
+bullet_prefab = ExtResource("4_1bvp3")
+metadata/_custom_type_script = "uid://cn1e05c7jqhth"
