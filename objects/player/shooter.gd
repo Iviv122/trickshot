@@ -2,7 +2,9 @@ extends Node2D
 class_name PlayerShooter 
 
 @export var bullet_prefab : PackedScene
+@export var cam : Camera2D
 var mpos : Vector2
+
 
 
 func _input(event: InputEvent) -> void:
@@ -11,10 +13,11 @@ func _input(event: InputEvent) -> void:
 
 func shoot() -> void:
     var b : PlayerBullet = bullet_prefab.instantiate()
+    b.camera = cam
     b.global_position = global_position
     var d = (mpos-global_position).normalized() 
 
-    b.set_dir(d,300)
+    b.set_dir(d)
     
 
     get_tree().current_scene.add_child(b)
