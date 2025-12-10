@@ -1,9 +1,11 @@
 [gd_scene load_steps=10 format=3 uid="uid://060l3fxt1xcl"]
 
-[ext_resource type="Script" uid="uid://bx8m50w1v0ejp" path="res://objects/player/character_movement.gd" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://iauyqefl6ren" path="res://assets/player.tscn" id="1_h2yge"]
 [ext_resource type="Texture2D" uid="uid://caewxovwvqcnd" path="res://icon.svg" id="2_0xm2m"]
-[ext_resource type="Script" uid="uid://cn1e05c7jqhth" path="res://objects/player/shooter.gd" id="3_h2yge"]
-[ext_resource type="PackedScene" uid="uid://djt1q6j3r4mhv" path="res://assets/projectile/player_bullet.tscn" id="4_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://bjwcycvnj8wwx" path="res://assets/enemies/basic_enemy.tscn" id="5_lquwl"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_lquwl"]
+friction = 0.0
 
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_1bvp3"]
 a = Vector2(576, -324)
@@ -32,21 +34,11 @@ limit_top = -324
 limit_right = 576
 limit_bottom = 324
 
-[node name="CharacterMovement" type="Area2D" parent="."]
-script = ExtResource("1_ig7tw")
-metadata/_custom_type_script = "uid://bx8m50w1v0ejp"
-
-[node name="Sprite2D" type="Sprite2D" parent="CharacterMovement"]
-scale = Vector2(0.3, 0.3)
-texture = ExtResource("2_0xm2m")
-
-[node name="PlayerShooter" type="Node2D" parent="CharacterMovement" node_paths=PackedStringArray("cam")]
-script = ExtResource("3_h2yge")
-bullet_prefab = ExtResource("4_1bvp3")
-cam = NodePath("../../Camera2D")
-metadata/_custom_type_script = "uid://cn1e05c7jqhth"
+[node name="Player" parent="." instance=ExtResource("1_h2yge")]
+position = Vector2(0, 174)
 
 [node name="top_wal" type="StaticBody2D" parent="."]
+physics_material_override = SubResource("PhysicsMaterial_lquwl")
 
 [node name="top_wal" type="CollisionShape2D" parent="top_wal"]
 shape = SubResource("SegmentShape2D_1bvp3")
@@ -67,3 +59,11 @@ texture = ExtResource("2_0xm2m")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="wall"]
 shape = SubResource("RectangleShape2D_1bvp3")
+
+[node name="Node2D2" parent="." node_paths=PackedStringArray("target") instance=ExtResource("5_lquwl")]
+position = Vector2(109, -252)
+target = NodePath("../Player")
+
+[node name="Node2D" parent="." node_paths=PackedStringArray("target") instance=ExtResource("5_lquwl")]
+position = Vector2(-273, -144)
+target = NodePath("../Player")

@@ -5,6 +5,8 @@ class_name PlayerBullet
 @export var speed: float
 @export var speed_lose: float
 
+var init_speed : float
+
 var camera: Camera2D
 var dir: Vector2
 var r: RayCast2D
@@ -12,15 +14,42 @@ var tween : Tween
 
 var bounced : bool = false
 
+func _ready():
+	body_entered.connect(on_enter)
+
+func on_enter(other: Node2D ) ->void:
+	if bounced && speed > 0:
+		if other is Enemy:
+			other.damage()
+
+	if init_speed/10 >= speed && other is CharacterMovement:
+		pick_up(other.player_shooter)
+
+
+
+func pick_up(player_shooter : PlayerShooter) -> void:
+	player_shooter.charge()	
+	queue_free()
+
+func pick_me_up() -> void:
+	pass
+
 func set_dir(n_dir: Vector2, n_speed: float = speed) -> void:
 	dir = n_dir
 	speed = n_speed
+	init_speed = speed
 	rotation = dir.angle()
 
 	if tween:
 		tween.kill()
-	tween = create_tween()
+
+	tween = create_tween().set_parallel()
 	tween.tween_property(self,'speed',0,speed_lose).set_trans(Tween.TRANS_QUART)
+	
+	scale = Vector2(1.4,1.4)
+	
+	tween.tween_property(self,'scale:x',1,speed_lose/2).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	tween.tween_property(self,'scale:y',1,speed_lose/2).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
 
 func is_collide() -> void:
@@ -31,12 +60,15 @@ func is_collide() -> void:
 
 
 	if result:
+		
+
 
 		dir = dir.bounce(result.normal)
 		bounced = true
 
 func _process(delta: float):
-	is_collide()
+	if speed > 0:
+		is_collide()
 
 
 	rotation = dir.angle()
