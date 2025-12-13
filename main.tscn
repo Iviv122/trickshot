@@ -1,7 +1,8 @@
-[gd_scene load_steps=10 format=3 uid="uid://060l3fxt1xcl"]
+[gd_scene load_steps=11 format=3 uid="uid://060l3fxt1xcl"]
 
 [ext_resource type="PackedScene" uid="uid://iauyqefl6ren" path="res://assets/player.tscn" id="1_h2yge"]
 [ext_resource type="Texture2D" uid="uid://caewxovwvqcnd" path="res://icon.svg" id="2_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://d3fyasst2oqsn" path="res://assets/ui/player_ui.tscn" id="3_1bvp3"]
 [ext_resource type="PackedScene" uid="uid://bjwcycvnj8wwx" path="res://assets/enemies/basic_enemy.tscn" id="5_lquwl"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_lquwl"]
@@ -67,3 +68,5 @@ target = NodePath("../Player")
 [node name="Node2D" parent="." node_paths=PackedStringArray("target") instance=ExtResource("5_lquwl")]
 position = Vector2(-273, -144)
 target = NodePath("../Player")
+
+[node name="PlayerUI" parent="." instance=ExtResource("3_1bvp3")]

@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://b8f061l70rknl"]
+
+[ext_resource type="Script" uid="uid://cyc5meny5hbon" path="res://objects/points/points.gd" id="1_fujin"]
+
+[node name="PointsInstance" type="Node"]
+script = ExtResource("1_fujin")
+metadata/_custom_type_script = "uid://cyc5meny5hbon"
