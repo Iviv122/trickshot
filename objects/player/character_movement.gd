@@ -27,6 +27,11 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_pressed("s"):
 		dir += Vector2.DOWN
 
-	velocity = dir.normalized() * speed * delta
-
-	var collision = move_and_collide(velocity)
+	velocity = dir.normalized() * speed 
+	
+	var collision := move_and_collide(velocity * delta)
+	if collision:
+		is_enemy(collision.get_collider())
+		velocity = velocity.slide(collision.get_normal())
+	
+	move_and_slide()

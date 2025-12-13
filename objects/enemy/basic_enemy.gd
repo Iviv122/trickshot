@@ -6,6 +6,7 @@ class_name Enemy
 @export var health : float 
 
 
+
 func _process(delta : float):
 	global_position += (target.global_position-global_position).normalized()*delta*speed
 
