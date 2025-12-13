@@ -6,6 +6,7 @@ class_name PlayerBullet
 @export var speed_lose: float
 
 @export var enemy_hit_effect : PackedScene
+@export var bounce_effect : PackedScene
 
 var init_speed : float
 
@@ -37,13 +38,22 @@ func pick_up(player_shooter : PlayerShooter) -> void:
 func pick_me_up() -> void:
 	pass
 
+func on_bounce() -> void:
+	var ef : GPUParticles2D = bounce_effect.instantiate()
+	ef.global_position = global_position
+
+	ef.restart()
+
+	get_tree().current_scene.add_child(ef)
+
+
 func on_enemy_hit(enemy_pos : Vector2) -> void:
 	var ef : GPUParticles2D = enemy_hit_effect.instantiate()
 	ef.global_position = global_position
 	ef.rotation = (enemy_pos-global_position).angle()
 
 	ef.restart()
-	get_tree().root.add_child(ef)
+	get_tree().current_scene.add_child(ef)
 
 func set_dir(n_dir: Vector2, n_speed: float = speed) -> void:
 	dir = n_dir
@@ -71,10 +81,9 @@ func is_collide() -> void:
 
 
 	if result:
-		
-
 
 		dir = dir.bounce(result.normal)
+		on_bounce()
 		bounced = true
 
 func _process(delta: float):

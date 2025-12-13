@@ -1,0 +1,23 @@
+[gd_scene load_steps=3 format=3 uid="uid://dv7evv04jae75"]
+
+[ext_resource type="Texture2D" uid="uid://mplhaedldheq" path="res://raw_assets/particle3.png" id="1_k7r2f"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_rvt8s"]
+particle_flag_disable_z = true
+spread = 180.0
+initial_velocity_min = 382.35
+initial_velocity_max = 594.11
+angular_velocity_min = -533.65
+angular_velocity_max = 491.3
+gravity = Vector3(0, 0, 0)
+scale_min = 0.5
+scale_max = 0.5
+
+[node name="Node2D" type="GPUParticles2D"]
+emitting = false
+amount = 5
+texture = ExtResource("1_k7r2f")
+lifetime = 0.15000000000000002
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_rvt8s")
