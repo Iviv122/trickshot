@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3 uid="uid://cnjo7uwom0afq"]
 
-[ext_resource type="Texture2D" uid="uid://bnfqp45b6npnj" path="res://raw_assets/particle.png" id="1_2te21"]
+[ext_resource type="Texture2D" uid="uid://bnfqp45b6npnj" path="res://raw_assets/sprites/particle.png" id="1_2te21"]
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_8ujtf"]
 particle_flag_disable_z = true

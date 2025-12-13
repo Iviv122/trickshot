@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bnfqp45b6npnj"
-path="res://.godot/imported/particle.png-1e0d9497e574d11eca41dea176891741.ctex"
+uid="uid://de8q4wmywckji"
+path="res://.godot/imported/point_line.png-058a4dac1d530c533dfb12a2808e712f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://raw_assets/particle.png"
-dest_files=["res://.godot/imported/particle.png-1e0d9497e574d11eca41dea176891741.ctex"]
+source_file="res://raw_assets/sprites/point_line.png"
+dest_files=["res://.godot/imported/point_line.png-058a4dac1d530c533dfb12a2808e712f.ctex"]
 
 [params]
 

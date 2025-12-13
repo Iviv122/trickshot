@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://de8q4wmywckji"
-path="res://.godot/imported/point_line.png-e1380d7409a43370210c6d5717675a4e.ctex"
+uid="uid://co4o0fbdgg6w5"
+path="res://.godot/imported/brick_bullet.png-9f2796a0bc08db457b2fc6a8822f18c4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://raw_assets/point_line.png"
-dest_files=["res://.godot/imported/point_line.png-e1380d7409a43370210c6d5717675a4e.ctex"]
+source_file="res://raw_assets/sprites/brick_bullet.png"
+dest_files=["res://.godot/imported/brick_bullet.png-9f2796a0bc08db457b2fc6a8822f18c4.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://co4o0fbdgg6w5"
-path="res://.godot/imported/brick_bullet.png-741937f6507b641022c70b27ce3f33d8.ctex"
+uid="uid://mplhaedldheq"
+path="res://.godot/imported/particle3.png-153275d7e18952cd94dd5bb5668c930f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://raw_assets/brick_bullet.png"
-dest_files=["res://.godot/imported/brick_bullet.png-741937f6507b641022c70b27ce3f33d8.ctex"]
+source_file="res://raw_assets/sprites/particle3.png"
+dest_files=["res://.godot/imported/particle3.png-153275d7e18952cd94dd5bb5668c930f.ctex"]
 
 [params]
 
