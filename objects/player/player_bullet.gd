@@ -5,6 +5,8 @@ class_name PlayerBullet
 @export var speed: float
 @export var speed_lose: float
 
+@export var enemy_hit_effect : PackedScene
+
 var init_speed : float
 
 var camera: Camera2D
@@ -21,6 +23,7 @@ func on_enter(other: Node2D ) ->void:
 	if bounced && speed > 0:
 		if other is Enemy:
 			other.damage()
+			on_enemy_hit(other.global_position)
 
 	if init_speed/10 >= speed && other is CharacterMovement:
 		pick_up(other.player_shooter)
@@ -33,6 +36,14 @@ func pick_up(player_shooter : PlayerShooter) -> void:
 
 func pick_me_up() -> void:
 	pass
+
+func on_enemy_hit(enemy_pos : Vector2) -> void:
+	var ef : GPUParticles2D = enemy_hit_effect.instantiate()
+	ef.global_position = global_position
+	ef.rotation = (enemy_pos-global_position).angle()
+
+	ef.restart()
+	get_tree().root.add_child(ef)
 
 func set_dir(n_dir: Vector2, n_speed: float = speed) -> void:
 	dir = n_dir

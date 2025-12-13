@@ -1,7 +1,8 @@
-[gd_scene load_steps=4 format=3 uid="uid://djt1q6j3r4mhv"]
+[gd_scene load_steps=5 format=3 uid="uid://djt1q6j3r4mhv"]
 
 [ext_resource type="Script" uid="uid://dhvx8j4ocsvp6" path="res://objects/player/player_bullet.gd" id="1_be5xm"]
 [ext_resource type="Texture2D" uid="uid://co4o0fbdgg6w5" path="res://raw_assets/brick_bullet.png" id="2_1feou"]
+[ext_resource type="PackedScene" uid="uid://cnjo7uwom0afq" path="res://assets/effects/hit.tscn" id="2_c5xsd"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1feou"]
 size = Vector2(64, 32)
@@ -11,6 +12,7 @@ script = ExtResource("1_be5xm")
 ray_length = 40.0
 speed = 1500.0
 speed_lose = 1.0
+enemy_hit_effect = ExtResource("2_c5xsd")
 metadata/_custom_type_script = "uid://dhvx8j4ocsvp6"
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
