@@ -19,6 +19,10 @@ var bounced : bool = false
 
 func _ready():
 	body_entered.connect(on_enter)
+	body_exited.connect(on_exit)
+
+func on_exit(_other : Node2D) -> void:
+	bounced = true
 
 func on_enter(other: Node2D ) ->void:
 	if bounced && speed > 0:
@@ -28,7 +32,6 @@ func on_enter(other: Node2D ) ->void:
 
 	if init_speed/10 >= speed && other is CharacterMovement:
 		pick_up(other.player_shooter)
-
 
 
 func pick_up(player_shooter : PlayerShooter) -> void:
@@ -52,15 +55,21 @@ func on_enemy_hit(enemy_pos : Vector2) -> void:
 	ef.global_position = global_position
 	ef.rotation = (enemy_pos-global_position).angle()
 
+	speed = min(init_speed,init_speed/2+speed)
+	shoot_anim()
 	ef.restart()
 	get_tree().current_scene.add_child(ef)
 
 func set_dir(n_dir: Vector2, n_speed: float = speed) -> void:
 	dir = n_dir
+	global_position += dir
 	speed = n_speed
 	init_speed = speed
 	rotation = dir.angle()
 
+	shoot_anim()
+
+func shoot_anim() -> void:
 	if tween:
 		tween.kill()
 
@@ -73,6 +82,7 @@ func set_dir(n_dir: Vector2, n_speed: float = speed) -> void:
 	tween.tween_property(self,'scale:y',1,speed_lose/2).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
 
+
 func is_collide() -> void:
 	var space_state = get_world_2d().direct_space_state
 
@@ -83,8 +93,8 @@ func is_collide() -> void:
 	if result:
 
 		dir = dir.bounce(result.normal)
+		shoot_anim()
 		on_bounce()
-		bounced = true
 
 func _process(delta: float):
 	if speed > 0:

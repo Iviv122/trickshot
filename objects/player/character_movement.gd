@@ -14,7 +14,7 @@ func is_enemy(other: Node2D) -> void:
 		damage(other)
 
 func damage(other: Enemy) -> void:
-	print("bonk")
+	other.damage()
 
 func _physics_process(delta: float) -> void:
 	var dir: Vector2 = Vector2.ZERO
